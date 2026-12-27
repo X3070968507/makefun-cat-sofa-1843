@@ -169,6 +169,45 @@ def evidence():
     ellipse(792, 724, 20, 14, WHITE)
 
 
+def fur_and_clues():
+    """Revision: the evidence piles up -- fur, stuffing, paw prints."""
+    import random
+    rng = random.Random(1843)
+    # orange fur tufts shed across both seat cushions and the rug
+    for _ in range(90):
+        x = rng.uniform(420, 905)
+        y = rng.uniform(560, 640)
+        a = rng.uniform(0, 6.28)
+        line(x, y, x + 16 * math.cos(a), y + 7 * math.sin(a), 4,
+             CAT_L if rng.random() < 0.6 else CAT, 0.9)
+    for _ in range(46):
+        x = rng.uniform(120, 880)
+        y = rng.uniform(812, 912)
+        a = rng.uniform(0, 6.28)
+        line(x, y, x + 15 * math.cos(a), y + 6 * math.sin(a), 4, CAT, 0.85)
+    # stuffing puffs bursting from the armrest claw marks
+    for x, y, r in ((388, 540, 17), (406, 596, 20), (394, 646, 15),
+                    (640, 486, 13), (606, 512, 11)):
+        ellipse(x, y, r, int(r * 0.72), WHITE)
+        ellipse(x - r // 3, y - 4, r // 2, r // 3, CREAM)
+    # paw-print dents trailing across the left seat cushion
+    for x, y in ((470, 618), (528, 596), (584, 620)):
+        ellipse(x, y, 17, 13, SOFA_D, 0.75)
+        for dx in (-16, -6, 5, 15):
+            ellipse(x + dx, y - 17, 6, 8, SOFA_D, 0.75)
+    # a ball of yarn, strand leading suspiciously to the cat
+    ellipse(520, 852, 40, 38, (198, 84, 72))
+    for a0 in (200, 250, 300):
+        arc(520, 852, 34, 31, a0, a0 + 130, 6, (164, 62, 54))
+    arc(520, 852, 22, 20, 20, 210, 6, (226, 128, 104))
+    line(486, 872, 402, 888, 6, (198, 84, 72))
+    line(402, 888, 338, 872, 6, (198, 84, 72))
+    # cushion piping and a button on the toppled cushion
+    polygon([(618, 750), (796, 726), (828, 792), (654, 824)],
+            (246, 176, 104))
+    ellipse(724, 774, 12, 10, (214, 118, 52))
+
+
 def cat():
     ellipse(232, 856, 168, 30, (90, 60, 40), 0.35)   # shadow
     # tail curled around the front, tip twitching up
@@ -236,6 +275,7 @@ def main():
     room()
     sofa()
     evidence()
+    fur_and_clues()
     cat()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
