@@ -222,8 +222,9 @@ def cat():
     polygon([(128, 842), (176, 560), (300, 560), (348, 842)], CAT)
     ellipse(238, 712, 118, 150, CAT)
     ellipse(238, 742, 74, 104, CREAM)                # chest bib
-    for i, y in enumerate((612, 652, 692)):          # back stripes
-        arc(238, y, 104 - i * 8, 30, 200, 340, 12, CAT_D, 0.75)
+    for i, y in enumerate((640, 688, 736)):          # flank stripes
+        line(132, y, 168, y + 22, 12, CAT_D, 0.8)
+        line(344, y, 308, y + 22, 12, CAT_D, 0.8)
     # front legs straight down, paws neatly together
     rrect(192, 690, 232, 842, 18, CAT)
     rrect(244, 690, 284, 842, 18, CAT)
@@ -252,6 +253,19 @@ def cat():
     polygon([(226, 522), (250, 522), (238, 538)], (232, 110, 120))  # nose
     arc(222, 540, 17, 13, 15, 165, 6, INK)           # tiny "o" of virtue
     arc(254, 540, 17, 13, 15, 165, 6, INK)
+    # revision: maximum innocence -- lashes, blush, whiskers, halo
+    for cx, sgn in ((186, -1), (290, 1)):
+        for dx, dy in ((-30, -26), (-16, -36), (0, -40)):
+            line(cx + sgn * abs(dx) * (1 if dx else 0) + dx * 0,
+                 478 + dy, cx + dx + sgn * 8, 478 + dy - 14, 6, INK)
+        ellipse(cx + sgn * 62, 532, 26, 15, (248, 150, 140), 0.55)
+        for dy in (-12, 2, 16):                      # whiskers
+            line(cx + sgn * 52, 522 + dy,
+                 cx + sgn * 112, 512 + dy * 2, 4, WHITE, 0.9)
+    arc(186, 428, 30, 16, 200, 330, 7, CAT_D)        # raised brows
+    arc(290, 428, 30, 16, 210, 340, 7, CAT_D)
+    arc(238, 300, 86, 24, 0, 360, 13, (250, 208, 92))  # halo, slightly askew
+    arc(238, 300, 86, 24, 0, 360, 5, (255, 232, 150))
 
 
 def write_png(path):
